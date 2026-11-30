@@ -13,9 +13,11 @@ async def upload_video(
     driver_id: str = Form(...),
     video: UploadFile = File(...)
 ):
-    video_id = str(uuid.uuid4())
+    video_uuid = str(uuid.uuid4())
     file_extension = video.filename.split(".")[-1]
-    video_filename = f"{video_id}.{file_extension}"
+
+    # embed driver_id in filename
+    video_filename = f"{driver_id}__{video_uuid}.{file_extension}"
     video_path = VIDEO_STORAGE / video_filename
 
     with open(video_path, "wb") as f:
@@ -23,7 +25,7 @@ async def upload_video(
 
     return {
         "message": "Video uploaded successfully",
-        "video_id": video_id,
+        "video_id": f"{driver_id}__{video_uuid}",
         "driver_id": driver_id,
         "filename": video_filename
     }

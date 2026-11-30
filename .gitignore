@@ -1,16 +1,60 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
 
-# Node
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js
 node_modules/
+frontend/build/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
 
-# ML / Data
+# ML outputs and runtime storage
 backend/app/storage/
+backend/runs/
+backend/wandb/
+backend/.cache/
+*.pt
+*.pth
+*.onnx
+
+# Video and image uploads
 *.mp4
 *.avi
 *.mov
+*.mkv
+*.webm
+*.jpg
+*.jpeg
+*.png
+*.bmp
 
-# OS
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*.swo
 .DS_Store
+Thumbs.db
